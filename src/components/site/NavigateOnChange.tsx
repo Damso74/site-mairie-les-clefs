@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { cloneElement, isValidElement } from 'react'
 
 import type { DocumentType } from '@/lib/documents'
+import { documentFilterParams } from '@/lib/listing-params'
 import { useFilterTransition } from '@/components/site/FilterTransition'
 
 type Props = {
@@ -33,12 +34,9 @@ export function NavigateOnChange({ action, paramName, active, children }: Props)
   return cloneElement(children, {
     onChange: (e: React.ChangeEvent<HTMLSelectElement>) => {
       const value = e.currentTarget.value
-      const params = new URLSearchParams()
-      if (paramName !== 'type' && active.type) params.set('type', active.type)
-      if (paramName !== 'year' && active.year) params.set('year', String(active.year))
-      const qTrim = active.q?.trim()
-      if (qTrim) params.set('q', qTrim)
+      const params = documentFilterParams(active)
       if (value) params.set(paramName, value)
+      else params.delete(paramName)
       const qs = params.toString()
       const url = qs ? `${action}?${qs}` : action
       if (shared) {

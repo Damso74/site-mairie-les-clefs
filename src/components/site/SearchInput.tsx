@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
 
 import type { DocumentType } from '@/lib/documents'
+import { documentFilterParams } from '@/lib/listing-params'
 import { useFilterTransition } from '@/components/site/FilterTransition'
 
 type Props = {
@@ -62,11 +63,7 @@ export function SearchInput({
     if (trimmed === lastNavigatedRef.current) return
     lastNavigatedRef.current = trimmed
 
-    const params = new URLSearchParams()
-    if (active.type) params.set('type', active.type)
-    if (active.year) params.set('year', String(active.year))
-    if (trimmed) params.set('q', trimmed)
-    const qs = params.toString()
+    const qs = documentFilterParams({ ...active, q: trimmed }).toString()
     startTransition(() => {
       router.push(qs ? `${action}?${qs}` : action)
     })

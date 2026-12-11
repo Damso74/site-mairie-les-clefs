@@ -1,9 +1,12 @@
+import { redirect } from 'next/navigation'
+
 import { ContentGrid } from '@/components/site/ContentGrid'
 import { DocumentCard } from '@/components/site/DocumentCard'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Pagination } from '@/components/ui/pagination'
 import type { Document } from '@/payload-types'
 import { groupByYear } from '@/lib/documents'
+import { isPageOutOfRange } from '@/lib/listing-params'
 
 type Props = {
   docs: Document[]
@@ -43,10 +46,11 @@ export function DocumentListSection({
   cols = 2,
   groupYears = true,
 }: Props) {
+  const paginationBase = queryString ? `${basePath}?${queryString}` : basePath
+  if (isPageOutOfRange(page, totalPages)) redirect(paginationBase)
   if (total === 0) {
     return <EmptyState title={emptyTitle} description={emptyDescription} />
   }
-  const paginationBase = queryString ? `${basePath}?${queryString}` : basePath
 
   const groups = groupYears
     ? groupByYear(docs)

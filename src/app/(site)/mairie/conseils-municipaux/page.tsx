@@ -8,31 +8,27 @@ import { PageHero } from '@/components/site/PageHero'
 import { PageIntro } from '@/components/site/PageIntro'
 import { Section } from '@/components/ui/section'
 import { findDocumentYears, findDocuments } from '@/lib/documents'
+import {
+  documentFilterParams,
+  parseDocumentSearch,
+  type DocumentSearchParams,
+} from '@/lib/listing-params'
 
-type Props = { searchParams: Promise<{ page?: string; year?: string; q?: string }> }
+type Props = { searchParams: Promise<DocumentSearchParams> }
 
 export default async function ConseilsListPage({ searchParams }: Props) {
-  const { page: p, year: y, q } = await searchParams
-  const pageNum = Math.max(1, parseInt(p || '1', 10) || 1)
-  const yearNum = y ? parseInt(y, 10) : null
-  const year = Number.isFinite(yearNum) ? (yearNum as number) : null
-  const qTrim = q?.trim() || null
+  const { page, year, q } = parseDocumentSearch(await searchParams)
+  const filters = { year, q }
 
   const [res, years] = await Promise.all([
     findDocuments({
       type: 'conseil_municipal',
-      year,
-      q: qTrim,
-      page: pageNum,
-      limit: year || qTrim ? 100 : 500,
+      ...filters,
+      page,
+      limit: year || q ? 100 : 500,
     }),
     findDocumentYears('conseil_municipal'),
   ])
-
-  const queryParts: string[] = []
-  if (year) queryParts.push(`year=${year}`)
-  if (qTrim) queryParts.push(`q=${encodeURIComponent(qTrim)}`)
-  const queryString = queryParts.length ? queryParts.join('&') : undefined
 
   return (
     <>
@@ -54,7 +50,7 @@ export default async function ConseilsListPage({ searchParams }: Props) {
         <FilterTransitionProvider>
           <DocumentFilterBar
             action="/mairie/conseils-municipaux"
-            active={{ year, q: qTrim }}
+            active={filters}
             years={years}
             searchPlaceholder="Rechercher un document…"
           />
@@ -62,18 +58,18 @@ export default async function ConseilsListPage({ searchParams }: Props) {
             <DocumentListSection
               docs={res.docs}
               total={res.totalDocs}
-              page={pageNum}
+              page={page}
               totalPages={res.totalPages}
               hasPrev={res.hasPrevPage}
               hasNext={res.hasNextPage}
               basePath="/mairie/conseils-municipaux"
-              queryString={queryString}
-              groupYears={!year && !qTrim}
+              queryString={documentFilterParams(filters).toString()}
+              groupYears={!year && !q}
               emptyTitle={
-                qTrim ? 'Aucun document correspondant' : 'Aucun document de conseil publié'
+                q ? 'Aucun document correspondant' : 'Aucun document de conseil publié'
               }
               emptyDescription={
-                qTrim
+                q
                   ? 'Essayez avec d’autres mots-clés ou retirez les filtres.'
                   : 'Essayez une autre année.'
               }

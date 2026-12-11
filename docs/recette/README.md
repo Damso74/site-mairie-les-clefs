@@ -1,5 +1,17 @@
 # Recette finale — mode d'emploi
 
+## Filtres et pagination hors ligne
+
+Exécuter `node --import tsx --test tests/listing-params.test.mjs` après installation
+des dépendances. Avec Node 24, `node --test tests/listing-params.test.mjs` suffit,
+sans serveur ni base.
+
+Lors de la recette sur le site, vérifier aussi ces liens.
+
+- `/documents?q=budget&q=voirie&year=2026abc` garde « budget » et ignore l’année invalide.
+- `/mairie/arretes?q=voirie&page=99999` revient en première page en conservant « voirie » si cette page n’existe plus.
+- Une recherche sans résultat affiche le message prévu, sans redirection en boucle.
+
 ## Fichiers disponibles
 
 | Fichier | À faire avec | Usage |
