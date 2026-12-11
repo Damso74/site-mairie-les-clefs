@@ -3,13 +3,14 @@ import type { Metadata } from 'next'
 import { PageHero } from '@/components/site/PageHero'
 import { Section } from '@/components/ui/section'
 import { getPayloadInstance } from '@/lib/payload'
+import { SITE_INDEXABLE } from '@/lib/site'
 import type { SiteSetting } from '@/payload-types'
 
 export const metadata: Metadata = {
   title: 'Mentions légales',
   description:
     'Mentions légales du site officiel de la mairie des Clefs : éditeur, directeur de la publication, hébergement et informations RGPD.',
-  robots: { index: true, follow: true },
+  robots: { index: SITE_INDEXABLE, follow: SITE_INDEXABLE },
 }
 
 const DEFAULT_ADDRESS = '3223 rue des Clefs\n74230 Les Clefs'

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import React from 'react'
 
-import { SITE } from '@/lib/site'
+import { SITE, SITE_INDEXABLE } from '@/lib/site'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
+    index: SITE_INDEXABLE,
+    follow: SITE_INDEXABLE,
+    googleBot: { index: SITE_INDEXABLE, follow: SITE_INDEXABLE, 'max-image-preview': 'large' },
   },
   // Pas de canonical global : chaque route qui le nécessite le définit elle-
   // même via `generateMetadata`. Un canonical global "/" serait INCORRECT
