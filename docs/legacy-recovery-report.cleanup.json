@@ -1,0 +1,14 @@
+{
+  "at": "2026-04-20T15:12:46.308Z",
+  "deleted": [],
+  "renamed": [
+    {
+      "id": 39,
+      "from": "REFUS_DP_0740792500020_<nom-du-demandeur>.pdf",
+      "to": "Refus Déclaration préalable n° DP-00020 (2025) — <nom du demandeur>",
+      "year": 2025
+    }
+  ],
+  "dateFixed": 0,
+  "skipped": []
+}

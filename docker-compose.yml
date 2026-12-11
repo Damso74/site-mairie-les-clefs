@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Definir POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD}
+      POSTGRES_DB: mairie_clefs
+    ports:
+      - '5432:5432'
+    volumes:
+      - mairie_clefs_pg:/var/lib/postgresql/data
+
+volumes:
+  mairie_clefs_pg:

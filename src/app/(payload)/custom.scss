@@ -1,0 +1,81 @@
+/* ---------------------------------------------------------------------------
+ * Thème admin Payload — Mairie des Clefs
+ *
+ * Principe : on ne refait pas l'admin, on se contente de remplacer la couleur
+ * d'accent par défaut de Payload (bleu « success » un peu turquoise) par le
+ * bleu acier institutionnel du site public, et on aligne quelques détails
+ * visuels (focus ring, liens, badges statuts) pour rester cohérent avec
+ * `src/styles/globals.css`.
+ *
+ * Payload utilise massivement les variables `--theme-success-*` pour sa
+ * couleur primaire (boutons « Save », liens, focus, etc.). Les redéfinir au
+ * niveau `:root` suffit à repeindre l'ensemble de l'interface, sans toucher
+ * aux composants eux-mêmes.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* Bleu institutionnel (repris de globals.css) — recopié ici car ce bundle
+     SCSS ne partage pas les tokens Tailwind v4 du site public. */
+  --mlc-primary-50: #eff5fb;
+  --mlc-primary-100: #d8e6f4;
+  --mlc-primary-200: #aac6e7;
+  --mlc-primary-300: #7ba6d9;
+  --mlc-primary-400: #4f87c8;
+  --mlc-primary-500: #2f6cb1;
+  --mlc-primary-600: #245690;
+  --mlc-primary-700: #1d4673;
+  --mlc-primary-800: #16365a;
+  --mlc-primary-900: #0f2540;
+
+  /* Surcharge de l'accent Payload (« success ») en mode clair.
+     Conserve l'échelle 50→950 attendue par le thème. */
+  --theme-success-50: var(--mlc-primary-50);
+  --theme-success-100: var(--mlc-primary-100);
+  --theme-success-150: var(--mlc-primary-100);
+  --theme-success-200: var(--mlc-primary-200);
+  --theme-success-250: var(--mlc-primary-200);
+  --theme-success-300: var(--mlc-primary-300);
+  --theme-success-350: var(--mlc-primary-300);
+  --theme-success-400: var(--mlc-primary-400);
+  --theme-success-450: var(--mlc-primary-400);
+  --theme-success-500: var(--mlc-primary-500);
+  --theme-success-550: var(--mlc-primary-600);
+  --theme-success-600: var(--mlc-primary-600);
+  --theme-success-650: var(--mlc-primary-700);
+  --theme-success-700: var(--mlc-primary-700);
+  --theme-success-750: var(--mlc-primary-800);
+  --theme-success-800: var(--mlc-primary-800);
+  --theme-success-850: var(--mlc-primary-900);
+  --theme-success-900: var(--mlc-primary-900);
+  --theme-success-950: var(--mlc-primary-900);
+}
+
+/* Mode sombre : inverser l'échelle pour conserver un bon contraste
+   (Payload inverse lui-même ses variables en dark, on fait pareil). */
+html[data-theme='dark'] {
+  --theme-success-50: var(--mlc-primary-900);
+  --theme-success-100: var(--mlc-primary-900);
+  --theme-success-150: var(--mlc-primary-800);
+  --theme-success-200: var(--mlc-primary-800);
+  --theme-success-250: var(--mlc-primary-700);
+  --theme-success-300: var(--mlc-primary-700);
+  --theme-success-350: var(--mlc-primary-600);
+  --theme-success-400: var(--mlc-primary-500);
+  --theme-success-450: var(--mlc-primary-400);
+  --theme-success-500: var(--mlc-primary-400);
+  --theme-success-550: var(--mlc-primary-300);
+  --theme-success-600: var(--mlc-primary-300);
+  --theme-success-650: var(--mlc-primary-200);
+  --theme-success-700: var(--mlc-primary-200);
+  --theme-success-750: var(--mlc-primary-100);
+  --theme-success-800: var(--mlc-primary-100);
+  --theme-success-850: var(--mlc-primary-50);
+  --theme-success-900: var(--mlc-primary-50);
+  --theme-success-950: var(--mlc-primary-50);
+}
+
+/* Focus ring clavier — plus lisible, aligné avec la charte du site. */
+.payload-default :focus-visible,
+:focus-visible {
+  outline-color: var(--mlc-primary-400);
+}

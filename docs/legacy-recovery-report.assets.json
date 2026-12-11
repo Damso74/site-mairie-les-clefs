@@ -1,0 +1,153 @@
+{
+  "at": "2026-04-20T14:06:14.826Z",
+  "counts": {
+    "homeUrls": 3,
+    "elusUrls": 5,
+    "assoUrls": 3
+  },
+  "byAction": {
+    "set": 1,
+    "kept": 8,
+    "no-match": 10
+  },
+  "items": [
+    {
+      "kind": "site-logo",
+      "url": "https://www.mairiedesclefs.fr/source/design/lesclefs-blason.png",
+      "mediaId": 227,
+      "action": "set"
+    },
+    {
+      "kind": "home-hero",
+      "url": "(n/a)",
+      "action": "kept",
+      "detail": "hero.image déjà défini"
+    },
+    {
+      "kind": "elu",
+      "slug": "6",
+      "name": "Xavier ALBANEL",
+      "url": "(n/a)",
+      "action": "kept",
+      "detail": "photo déjà définie"
+    },
+    {
+      "kind": "elu",
+      "slug": "5",
+      "name": "Florence ALEXANDRE MEYZIE",
+      "url": "(n/a)",
+      "action": "kept",
+      "detail": "photo déjà définie"
+    },
+    {
+      "kind": "elu",
+      "slug": "4",
+      "name": "Daniel DURET",
+      "url": "(none)",
+      "action": "no-match"
+    },
+    {
+      "kind": "elu",
+      "slug": "2",
+      "name": "Frédéric PERRISSIN-FABERT",
+      "url": "(n/a)",
+      "action": "kept",
+      "detail": "photo déjà définie"
+    },
+    {
+      "kind": "elu",
+      "slug": "3",
+      "name": "Élodie CORBINEAU",
+      "url": "(n/a)",
+      "action": "kept",
+      "detail": "photo déjà définie"
+    },
+    {
+      "kind": "elu",
+      "slug": "1",
+      "name": "Sébastien BRIAND",
+      "url": "(n/a)",
+      "action": "kept",
+      "detail": "photo déjà définie"
+    },
+    {
+      "kind": "association",
+      "slug": "ape-des-clefs",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - APE des Clefs",
+      "url": "(n/a)",
+      "action": "kept",
+      "detail": "logo déjà défini"
+    },
+    {
+      "kind": "association",
+      "slug": "club-age-dor",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - Club de l’Âge d’Or",
+      "url": "(none)",
+      "action": "no-match"
+    },
+    {
+      "kind": "association",
+      "slug": "acca-des-clefs",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - ACCA des Clefs",
+      "url": "(none)",
+      "action": "no-match"
+    },
+    {
+      "kind": "association",
+      "slug": "comita-de-belchamp",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - Comité de Belchamp",
+      "url": "(none)",
+      "action": "no-match"
+    },
+    {
+      "kind": "association",
+      "slug": "association-des-moutonniers",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - Association des moutonniers",
+      "url": "(none)",
+      "action": "no-match"
+    },
+    {
+      "kind": "association",
+      "slug": "amicale-des-sapeurs-pompiers",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - Amicale des sapeurs-pompiers",
+      "url": "(none)",
+      "action": "no-match"
+    },
+    {
+      "kind": "association",
+      "slug": "tennis-club-des-clefs",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - Tennis Club des Clefs",
+      "url": "(none)",
+      "action": "no-match"
+    },
+    {
+      "kind": "association",
+      "slug": "anciens-combattants",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - Anciens Combattants",
+      "url": "(none)",
+      "action": "no-match"
+    },
+    {
+      "kind": "association",
+      "slug": "four-de-montisbrand",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - L’For du Tosbrand",
+      "url": "(none)",
+      "action": "no-match"
+    },
+    {
+      "kind": "association",
+      "slug": "live",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - Live",
+      "url": "(n/a)",
+      "action": "kept",
+      "detail": "logo déjà défini"
+    },
+    {
+      "kind": "association",
+      "slug": "four-du-cropt",
+      "title": "Commune des Aravis en Haute-Savoie (74), France - Association - Le Four du Cropt",
+      "url": "(none)",
+      "action": "no-match"
+    }
+  ]
+}

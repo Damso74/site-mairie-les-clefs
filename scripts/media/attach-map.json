@@ -1,0 +1,189 @@
+{
+  "_comment": "Directives d'attachement des médias aux collections/globals. Kinds supportés: procedure | page | news | home-hero | setting-logo | elu | agent | asso | page-gallery. Par défaut overwrite=false : on ne remplace pas un champ déjà rempli.",
+  "attachments": [
+    {
+      "_note": "Salle des fêtes : vraie photo fournie par la mairie (import local PNG). `overwrite: true` pour remplacer l'ancien mockup salle-des-fetes-exterieur.jpg.",
+      "mediaSlug": "salle-des-fetes-reelle",
+      "target": { "kind": "procedure", "slug": "location-salle-fetes", "field": "image" },
+      "overwrite": true
+    },
+    {
+      "_note": "Salle polyvalente : la vue drone rapprochée (école + salle + parc) illustre mieux le bâtiment que l'ancien kiosque-calèche qui ne concerne pas la salle.",
+      "mediaSlug": "village-vue-drone-ete-rapprochee",
+      "target": { "kind": "procedure", "slug": "location-salle-polyvalente", "field": "image" },
+      "overwrite": true
+    },
+
+    {
+      "_note": "Hero accueil : la vue aérienne été rapprochée, la plus spectaculaire et emblématique de la commune. `overwrite: true` pour remplacer l'ancienne image lesclefs1.jpg héritée de la migration.",
+      "mediaSlug": "village-vue-drone-ete-rapprochee",
+      "target": { "kind": "home-hero", "field": "image" },
+      "overwrite": true
+    },
+
+    {
+      "_note": "Page Loisirs : hero = terrain de tennis, sport le plus visible et reconnu.",
+      "mediaSlug": "tennis-vue-01",
+      "target": { "kind": "page", "slug": "loisirs", "field": "heroImage" }
+    },
+    {
+      "mediaSlug": "tennis-vue-02",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Terrain de tennis communal" }
+    },
+    {
+      "mediaSlug": "tennis-table-picnic",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Table de pique-nique près du tennis" }
+    },
+    {
+      "mediaSlug": "tennis-vue-03",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Tennis — vue complémentaire" }
+    },
+    {
+      "mediaSlug": "terrain-petanque",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Terrain de pétanque" }
+    },
+    {
+      "mediaSlug": "aire-de-jeux-enfants-01",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Aire de jeux pour enfants" }
+    },
+    {
+      "mediaSlug": "aire-de-jeux-enfants-02",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Aire de jeux (autre vue)" }
+    },
+    {
+      "mediaSlug": "aire-de-jeux-enfants-03",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Aire de jeux (détail)" }
+    },
+    {
+      "_note": "Pont romain : regroupe les 4 photos du pont sur sa page dédiée /village/pont-romain (créée par seed:pont-romain). On garde aussi `barbecue-pont-romain` dans la galerie loisirs (double usage acceptable : il est utilisé par les associations).",
+      "mediaSlug": "pont-romain-vue-ensemble",
+      "target": { "kind": "page", "slug": "pont-romain", "field": "heroImage" }
+    },
+    {
+      "mediaSlug": "pont-romain-table-picnic-02",
+      "target": { "kind": "page-gallery", "slug": "pont-romain", "caption": "Aire de pique-nique au bord du Fier" }
+    },
+    {
+      "mediaSlug": "pont-romain-table-picnic-03",
+      "target": { "kind": "page-gallery", "slug": "pont-romain", "caption": "Ambiance estivale près du pont" }
+    },
+    {
+      "mediaSlug": "barbecue-pont-romain",
+      "target": { "kind": "page-gallery", "slug": "pont-romain", "caption": "Barbecue public en pierre" }
+    },
+    {
+      "mediaSlug": "barbecue-pont-romain",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Barbecue public près du pont romain" }
+    },
+    {
+      "mediaSlug": "place-banc-detente",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Un banc pour la détente sur la place" }
+    },
+    {
+      "mediaSlug": "place-panneau-espace-public",
+      "target": { "kind": "page-gallery", "slug": "loisirs", "caption": "Panneau d'information de l'espace public" }
+    },
+
+    {
+      "_note": "Histoire : monument aux morts avec l'église en fond — image emblématique du passé communal.",
+      "mediaSlug": "monument-aux-morts-eglise",
+      "target": { "kind": "page", "slug": "histoire", "field": "heroImage" }
+    },
+    {
+      "mediaSlug": "monument-aux-morts",
+      "target": { "kind": "page-gallery", "slug": "histoire", "caption": "Monument aux morts" }
+    },
+    {
+      "mediaSlug": "cimetiere-vue-01",
+      "target": { "kind": "page-gallery", "slug": "histoire", "caption": "Cimetière communal" }
+    },
+    {
+      "mediaSlug": "cimetiere-vue-02",
+      "target": { "kind": "page-gallery", "slug": "histoire", "caption": "Cimetière communal (autre vue)" }
+    },
+    {
+      "mediaSlug": "eglise-vue-ensemble",
+      "target": { "kind": "page-gallery", "slug": "histoire", "caption": "Église Saint-Nicolas des Clefs" }
+    },
+    {
+      "mediaSlug": "eglise-clocher",
+      "target": { "kind": "page-gallery", "slug": "histoire", "caption": "Clocher de l'église Saint-Nicolas" }
+    },
+    {
+      "mediaSlug": "eglise-facade",
+      "target": { "kind": "page-gallery", "slug": "histoire", "caption": "Façade de l'église" }
+    },
+    {
+      "mediaSlug": "eglise-devanture-detail",
+      "target": { "kind": "page-gallery", "slug": "histoire", "caption": "Façade de l'église (détail)" }
+    },
+    {
+      "mediaSlug": "eglise-kiosque-vue-generale",
+      "target": { "kind": "page-gallery", "slug": "histoire", "caption": "L'église et le parc du kiosque" }
+    },
+
+    {
+      "_note": "Blason : clocher de l'église, visuel identitaire qui accompagne le blason.",
+      "mediaSlug": "eglise-clocher",
+      "target": { "kind": "page", "slug": "blason-des-clefs", "field": "heroImage" }
+    },
+
+    {
+      "_note": "En images : galerie festive, panachée été/hiver/patrimoine/nature.",
+      "mediaSlug": "village-vue-drone-ete-rapprochee",
+      "target": { "kind": "page", "slug": "en-images", "field": "heroImage" }
+    },
+    {
+      "mediaSlug": "village-neige-01",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Le village sous la neige" }
+    },
+    {
+      "mediaSlug": "village-neige-02",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Le village en hiver (vue éloignée)" }
+    },
+    {
+      "mediaSlug": "village-neige-03",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Panorama hivernal" }
+    },
+    {
+      "mediaSlug": "tournette-neige",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "La Tournette sous la neige" }
+    },
+    {
+      "mediaSlug": "plan-bois-neige-01",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Plan Bois en hiver" }
+    },
+    {
+      "mediaSlug": "belchamp-neige",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Belchamp sous la neige" }
+    },
+    {
+      "mediaSlug": "montisbrand-neige",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Montisbrand en hiver" }
+    },
+    {
+      "mediaSlug": "hameau-neige-02",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Hameau des Clefs sous la neige" }
+    },
+    {
+      "mediaSlug": "hameau-neige-03",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Hameau des Clefs (vue complémentaire)" }
+    },
+    {
+      "mediaSlug": "hameau-neige-04",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Hameau des Clefs (dernière vue)" }
+    },
+    {
+      "mediaSlug": "monument-aux-morts-eglise",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Monument aux morts et église" }
+    },
+    {
+      "mediaSlug": "eglise-kiosque-vue-generale",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "L'église et le parc" }
+    },
+    {
+      "mediaSlug": "kiosque-calche-epoque",
+      "target": { "kind": "page-gallery", "slug": "en-images", "caption": "Ancien matériel de pompier sous le kiosque" }
+    }
+  ]
+}

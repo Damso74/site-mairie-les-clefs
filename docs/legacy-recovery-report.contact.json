@@ -1,0 +1,18 @@
+{
+  "source": "https://www.mairiedesclefs.fr/page/horaires-contact",
+  "at": "2026-04-20T13:49:26.958Z",
+  "extracted": {
+    "phone": "+33 (0) 4 50 02 95 01",
+    "address": "3223 rue des Clefs\n74230 Les Clefs",
+    "openingHoursText": "Le secrétariat est ouvert :\nle lundi : 14h00-17h30\nle mardi : 14h00-17h30\nle jeudi : 14h00-17h30\n \n Fermé\nle mercredi,\nle vendredi et le week-end."
+  },
+  "actions": {
+    "address": "kept",
+    "phone": "kept",
+    "openingHours": "updated",
+    "email": "not-found"
+  },
+  "updatedFields": [
+    "openingHours"
+  ]
+}

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typage:
+    # Runners hébergés par GitHub uniquement (gratuits pour un dépôt public).
+    # Ne jamais utiliser de runner auto-hébergé sur un dépôt public.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer les dépendances (sans scripts)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      # importMap.js est généré (ignoré par git) : on le génère avant tsc,
+      # sans base ni secret (configuration chargée hors production).
+      - name: Générer l'importMap Payload
+        run: npm run generate:importmap
+      - name: Typage TypeScript
+        run: npm run lint
+      - name: Failles connues des dépendances de production (informatif)
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high

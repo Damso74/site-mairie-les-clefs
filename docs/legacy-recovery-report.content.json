@@ -1,0 +1,688 @@
+{
+  "at": "2026-04-20T14:56:38.865Z",
+  "byCollection": {
+    "pages": {
+      "total": 11,
+      "updated": 0,
+      "failed": 0
+    },
+    "procedures": {
+      "total": 19,
+      "updated": 19,
+      "failed": 0
+    },
+    "commissions": {
+      "total": 23,
+      "updated": 0,
+      "failed": 0
+    },
+    "associations": {
+      "total": 11,
+      "updated": 0,
+      "failed": 0
+    }
+  },
+  "reports": [
+    {
+      "collection": "pages",
+      "slug": "liens-numeros-utiles",
+      "url": "https://www.mairiedesclefs.fr/page/liens-numeros-utiles",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "appels-offres",
+      "url": "https://www.mairiedesclefs.fr/page/appels-offres",
+      "actions": {
+        "title": "kept",
+        "content": "not-found"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "en-images",
+      "url": "https://www.mairiedesclefs.fr/page/en-images",
+      "actions": {
+        "title": "kept",
+        "content": "not-found"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "blason-des-clefs",
+      "url": "https://www.mairiedesclefs.fr/page/blason-des-clefs",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "recherche",
+      "url": "https://www.mairiedesclefs.fr/page/recherche",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "emploi",
+      "url": "https://www.mairiedesclefs.fr/page/emploi",
+      "actions": {
+        "title": "kept",
+        "content": "not-found"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "loisirs",
+      "url": "https://www.mairiedesclefs.fr/page/loisirs",
+      "actions": {
+        "title": "kept",
+        "content": "not-found"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "arretes-certificats-urbanisme",
+      "url": "https://www.mairiedesclefs.fr/page/arretes-certificats-urbanisme",
+      "actions": {
+        "title": "kept",
+        "content": "not-found"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "subventions",
+      "url": "https://www.mairiedesclefs.fr/page/subventions",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "demarches-administratives",
+      "url": "https://www.mairiedesclefs.fr/page/demarches-administratives",
+      "actions": {
+        "title": "kept",
+        "content": "not-found"
+      }
+    },
+    {
+      "collection": "pages",
+      "slug": "histoire",
+      "url": "https://www.mairiedesclefs.fr/page/histoire",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "ret",
+      "url": "https://www.mairiedesclefs.fr/demarche/ret",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "carte-nationale-identite",
+      "url": "https://www.mairiedesclefs.fr/demarche/carte-nationale-identite",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "dematerialisation-urbanisme",
+      "url": "https://www.mairiedesclefs.fr/demarche/dematerialisation-urbanisme",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "o-des-aravis",
+      "url": "https://www.mairiedesclefs.fr/demarche/o-des-aravis",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "rpe",
+      "url": "https://www.mairiedesclefs.fr/demarche/rpe",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "location-salle-fetes",
+      "url": "https://www.mairiedesclefs.fr/demarche/location-salle-fetes",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "ordures-menageres",
+      "url": "https://www.mairiedesclefs.fr/demarche/ordures-menageres",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "service-urbanisme",
+      "url": "https://www.mairiedesclefs.fr/demarche/service-urbanisme",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "listes-electorales",
+      "url": "https://www.mairiedesclefs.fr/demarche/listes-electorales",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "creche",
+      "url": "https://www.mairiedesclefs.fr/demarche/creche",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "assistantes-sociales",
+      "url": "https://www.mairiedesclefs.fr/demarche/assistantes-sociales",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "ape",
+      "url": "https://www.mairiedesclefs.fr/demarche/ape",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "location-salle-polyvalente",
+      "url": "https://www.mairiedesclefs.fr/demarche/location-salle-polyvalente",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "sia-fier-et-nom",
+      "url": "https://www.mairiedesclefs.fr/demarche/sia-fier-et-nom",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "transport-scolaire",
+      "url": "https://www.mairiedesclefs.fr/demarche/transport-scolaire",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "passeport",
+      "url": "https://www.mairiedesclefs.fr/demarche/passeport",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "periscolaire",
+      "url": "https://www.mairiedesclefs.fr/demarche/periscolaire",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "ecole",
+      "url": "https://www.mairiedesclefs.fr/demarche/ecole",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "procedures",
+      "slug": "restaurant-scolaire",
+      "url": "https://www.mairiedesclefs.fr/demarche/restaurant-scolaire",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "content": "kept",
+        "contactHint": "kept",
+        "migrationStub": "updated"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "scolaire",
+      "url": "https://www.mairiedesclefs.fr/commission/scolaire",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "routes",
+      "url": "https://www.mairiedesclefs.fr/commission/routes",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "correspondant-defense",
+      "url": "https://www.mairiedesclefs.fr/commission/correspondant-defense",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "ccas",
+      "url": "https://www.mairiedesclefs.fr/commission/ccas",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "sentiers",
+      "url": "https://www.mairiedesclefs.fr/commission/sentiers",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "appel-offres",
+      "url": "https://www.mairiedesclefs.fr/commission/appel-offres",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "communication",
+      "url": "https://www.mairiedesclefs.fr/commission/communication",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "siev",
+      "url": "https://www.mairiedesclefs.fr/commission/siev",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "urbanisme",
+      "url": "https://www.mairiedesclefs.fr/commission/urbanisme",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "agriculture-environnement-pastoralisme",
+      "url": "https://www.mairiedesclefs.fr/commission/agriculture-environnement-pastoralisme",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "ccvt",
+      "url": "https://www.mairiedesclefs.fr/commission/ccvt",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "forets",
+      "url": "https://www.mairiedesclefs.fr/commission/forets",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "association-communes-forestieres-haute-savoie",
+      "url": "https://www.mairiedesclefs.fr/commission/association-communes-forestieres-haute-savoie",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "transports",
+      "url": "https://www.mairiedesclefs.fr/commission/transports",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "sia",
+      "url": "https://www.mairiedesclefs.fr/commission/sia",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "dechets",
+      "url": "https://www.mairiedesclefs.fr/commission/dechets",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "association-communes-forestieres-serraval",
+      "url": "https://www.mairiedesclefs.fr/commission/association-communes-forestieres-serraval",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "batiments",
+      "url": "https://www.mairiedesclefs.fr/commission/batiments",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "o-des-aravis",
+      "url": "https://www.mairiedesclefs.fr/commission/o-des-aravis",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "office-tourisme",
+      "url": "https://www.mairiedesclefs.fr/commission/office-tourisme",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "finances",
+      "url": "https://www.mairiedesclefs.fr/commission/finances",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "securite",
+      "url": "https://www.mairiedesclefs.fr/commission/securite",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "commissions",
+      "slug": "liste-electorale",
+      "url": "https://www.mairiedesclefs.fr/commission/liste-electorale",
+      "actions": {
+        "title": "kept",
+        "summary": "kept",
+        "description": "kept"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "ape-des-clefs",
+      "url": "https://www.mairiedesclefs.fr/association/ape-des-clefs",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "club-age-dor",
+      "url": "https://www.mairiedesclefs.fr/association/club-age-dor",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "acca-des-clefs",
+      "url": "https://www.mairiedesclefs.fr/association/acca-des-clefs",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "comita-de-belchamp",
+      "url": "https://www.mairiedesclefs.fr/association/comita-de-belchamp",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "association-des-moutonniers",
+      "url": "https://www.mairiedesclefs.fr/association/association-des-moutonniers",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "amicale-des-sapeurs-pompiers",
+      "url": "https://www.mairiedesclefs.fr/association/amicale-des-sapeurs-pompiers",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "tennis-club-des-clefs",
+      "url": "https://www.mairiedesclefs.fr/association/tennis-club-des-clefs",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "anciens-combattants",
+      "url": "https://www.mairiedesclefs.fr/association/anciens-combattants",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "four-de-montisbrand",
+      "url": "https://www.mairiedesclefs.fr/association/four-de-montisbrand",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "live",
+      "url": "https://www.mairiedesclefs.fr/association/live",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    },
+    {
+      "collection": "associations",
+      "slug": "four-du-cropt",
+      "url": "https://www.mairiedesclefs.fr/association/four-du-cropt",
+      "actions": {
+        "title": "kept",
+        "description": "not-found"
+      }
+    }
+  ]
+}
