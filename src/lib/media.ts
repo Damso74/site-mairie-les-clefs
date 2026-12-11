@@ -13,7 +13,7 @@
  */
 function getSelfHosts(): Set<string> {
   const hosts = new Set<string>(['localhost', '127.0.0.1'])
-  const site = process.env.NEXT_PUBLIC_SITE_URL
+  const site = process.env.NEXT_PUBLIC_SITE_URL?.trim()
   if (site) {
     try {
       hosts.add(new URL(site).host)

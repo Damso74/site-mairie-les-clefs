@@ -8,7 +8,7 @@ import { publicUrl } from './publicUrl'
  * Formule « Sujet — Mairie des Clefs » pour un affichage clair dans Google.
  */
 const SITE_SUFFIX = 'Mairie des Clefs'
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'http://localhost:3000'
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '') || 'http://localhost:3000'
 
 type DocWithTitle = { title?: string | null; name?: string | null }
 
