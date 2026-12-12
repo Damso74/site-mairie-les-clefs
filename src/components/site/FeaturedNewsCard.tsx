@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, CalendarDays, Newspaper } from 'lucide-react'
 
 import { Card } from '@/components/ui/card'
+import { formatDate } from '@/lib/dates'
 import { getMediaUrl } from '@/lib/media'
 
 type Props = {
@@ -11,19 +12,6 @@ type Props = {
   publishedAt?: string | null
   excerpt?: string | null
   heroImage?: unknown
-}
-
-function formatDate(iso?: string | null) {
-  if (!iso) return null
-  try {
-    return new Date(iso).toLocaleDateString('fr-FR', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    })
-  } catch {
-    return iso
-  }
 }
 
 /** Carte éditoriale « une » — plus grande, avec image à gauche et texte à droite. */
