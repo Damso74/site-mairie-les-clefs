@@ -12,7 +12,8 @@ import { NewsCard } from '@/components/site/NewsCard'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Section, SectionHeader } from '@/components/ui/section'
-import { formatDate } from '@/lib/dates'
+import { formatDateRange } from '@/lib/dates'
+import { publicEventsWhere } from '@/lib/events'
 import { getMediaUrl } from '@/lib/media'
 import { getPayloadInstance } from '@/lib/payload'
 import { buildSeoMetadata } from '@/lib/seo-metadata'
@@ -104,13 +105,7 @@ export default async function HomePage() {
     const now = new Date().toISOString()
     const events = await payload.find({
       collection: 'events',
-      where: {
-        and: [
-          { _status: { equals: 'published' } },
-          { sourceKind: { not_equals: 'legacy_hub' } },
-          { start: { greater_than_equal: now } },
-        ],
-      },
+      where: publicEventsWhere('upcoming', now),
       sort: 'start',
       limit: 3,
     })
@@ -280,7 +275,7 @@ export default async function HomePage() {
         <Section>
           <SectionHeader
             eyebrow="Agenda"
-            title="Prochains rendez-vous"
+            title="Rendez-vous en cours et à venir"
             description="Les événements organisés sur la commune."
             actions={
               <Button asChild variant="secondary">
@@ -295,7 +290,7 @@ export default async function HomePage() {
                   <CardContent className="flex h-full flex-col gap-3 p-5">
                     <div className="inline-flex w-fit items-center gap-1.5 rounded-md bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-800">
                       <CalendarDays className="size-3.5" aria-hidden />
-                      {formatDate(e.start) ?? 'À venir'}
+                      {formatDateRange(e.start, e.end) ?? 'Date à confirmer'}
                     </div>
                     <h3 className="text-base font-semibold text-neutral-900">
                       <Link

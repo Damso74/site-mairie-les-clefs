@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, CalendarDays, Newspaper } from 'lucide-react'
 
 import { Card, CardContent } from '@/components/ui/card'
+import { formatDateParts } from '@/lib/dates'
 import { getMediaUrl } from '@/lib/media'
 
 type Props = {
@@ -11,28 +12,6 @@ type Props = {
   publishedAt?: string | null
   excerpt?: string | null
   heroImage?: unknown
-}
-
-function formatDateParts(iso?: string | null) {
-  if (!iso) return null
-  try {
-    const d = new Date(iso)
-    return {
-      iso: d.toISOString(),
-      day: d.toLocaleDateString('fr-FR', { day: 'numeric' }),
-      month: d
-        .toLocaleDateString('fr-FR', { month: 'long' })
-        .replace(/^\w/, (c) => c.toUpperCase()),
-      year: d.getFullYear(),
-      long: d.toLocaleDateString('fr-FR', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      }),
-    }
-  } catch {
-    return null
-  }
 }
 
 export function NewsCard({ title, slug, publishedAt, excerpt, heroImage }: Props) {

@@ -92,7 +92,7 @@ Enrichir `content` (richText) + `summary` + `contactHint`, puis **décocher `mig
 | A.4 | 2 CTA cohérents (Démarches, Contact) | ✅ | ☐ | |
 | A.5 | Accès rapides (3 cartes) | ✅ | ☐ | |
 | A.6 | Section « Actualités récentes » visible | ✅ | ☐ | |
-| A.7 | Carte « À venir » (agenda) ou masquée si vide | ✅ | ☐ | |
+| A.7 | Rendez-vous en cours et à venir ou rubrique masquée si vide | ✅ | ☐ | |
 | A.8 | Carte « Mairie » (adresse/phone/email) | ✅ | ☐ | |
 | A.9 | Pas de bloc vide bizarre | ✅ | ☐ | |
 | A.10 | La page donne confiance en 3 secondes | ✅ | ☐ | |
@@ -192,9 +192,9 @@ Enrichir `content` (richText) + `summary` + `contactHint`, puis **décocher `mig
 
 | # | Check | Attendu | Statut | Notes |
 |---|---|---|---|---|
-| J.1 | Section « À venir » présente ou empty state | ✅ | ☐ | |
+| J.1 | Section « En cours et à venir » ou message si la liste est vide | ✅ | ☐ | |
 | J.2 | Section « Événements récents » si dates passées | ✅ | ☐ | |
-| J.3 | Dates formatées FR | ✅ | ☐ | |
+| J.3 | Dates en heure de Paris et plage visible sur plusieurs jours | ✅ | ☐ | |
 | J.4 | Fiche détail : dates/lieu lisibles | ✅ | ☐ | |
 | J.5 | Hub legacy `agenda-legacy-hub` masqué | ✅ | ☐ | |
 

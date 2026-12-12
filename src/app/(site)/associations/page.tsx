@@ -1,20 +1,22 @@
+import { redirect } from 'next/navigation'
+
 import { AssociationCard } from '@/components/site/AssociationCard'
 import { ContentGrid } from '@/components/site/ContentGrid'
 import { PageHero } from '@/components/site/PageHero'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Pagination } from '@/components/ui/pagination'
 import { Section } from '@/components/ui/section'
+import { isPageOutOfRange, parsePage, type SearchParam } from '@/lib/listing-params'
 import { getPayloadInstance } from '@/lib/payload'
 
 const PAGE_SIZE = 24
 
 type Props = {
-  searchParams: Promise<{ page?: string }>
+  searchParams: Promise<{ page?: SearchParam }>
 }
 
 export default async function AssociationsListPage({ searchParams }: Props) {
-  const { page: p } = await searchParams
-  const pageNum = Math.max(1, parseInt(p || '1', 10) || 1)
+  const pageNum = parsePage((await searchParams).page)
 
   const payload = await getPayloadInstance()
   const res = await payload.find({
@@ -24,6 +26,7 @@ export default async function AssociationsListPage({ searchParams }: Props) {
     page: pageNum,
     depth: 1,
   })
+  if (isPageOutOfRange(pageNum, res.totalPages)) redirect('/associations')
 
   return (
     <>

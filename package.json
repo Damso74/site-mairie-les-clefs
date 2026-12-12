@@ -11,6 +11,7 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "lint": "tsc --noEmit",
+    "test": "node --import tsx --test tests/listing-params.test.mjs tests/dates.test.mjs tests/events.test.mjs",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/seed/seed.ts",
     "seed:elus": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/seed/seed-elus.ts",
     "seed:editorial": "cross-env NODE_OPTIONS=--no-deprecation tsx scripts/seed/seed-editorial.ts",

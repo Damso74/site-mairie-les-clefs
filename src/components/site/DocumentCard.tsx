@@ -2,6 +2,7 @@ import { Download, FileText, ExternalLink } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
+import { formatDateShort } from '@/lib/dates'
 import { getMediaUrl } from '@/lib/media'
 
 const TYPE_LABELS: Record<string, string> = {
@@ -23,19 +24,6 @@ type Props = {
   importNote?: string | null
 }
 
-function formatDate(iso?: string | null) {
-  if (!iso) return null
-  try {
-    return new Date(iso).toLocaleDateString('fr-FR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    })
-  } catch {
-    return iso
-  }
-}
-
 export function DocumentCard({
   title,
   documentType,
@@ -46,7 +34,7 @@ export function DocumentCard({
   importNote,
 }: Props) {
   const fileUrl = getMediaUrl(file)
-  const date = formatDate(publishedAt)
+  const date = formatDateShort(publishedAt)
   const typeLabel =
     documentType && TYPE_LABELS[documentType] ? TYPE_LABELS[documentType] : documentType ?? null
 

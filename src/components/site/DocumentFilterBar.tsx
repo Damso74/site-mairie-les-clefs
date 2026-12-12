@@ -1,15 +1,14 @@
-import Link from 'next/link'
-import { ChevronDown, RotateCcw } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import { DOCUMENT_TYPE_LABELS, DOCUMENT_TYPE_ORDER, type DocumentType } from '@/lib/documents'
+import { documentYearOptions } from '@/lib/listing-params'
 import { NavigateOnChange } from '@/components/site/NavigateOnChange'
-import { SearchInput } from '@/components/site/SearchInput'
 
 type Props = {
   /** URL cible pour la navigation (GET). */
   action: string
-  /** Valeurs actives — pour le state des selects et de l'input. */
+  /** Filtres appliqués aux résultats. */
   active: { type?: DocumentType | null; year?: number | null; q?: string | null }
   /** Années disponibles avec compteur (optionnel — n'affiche le select année que si fourni). */
   years?: Array<{ year: number; count: number }>
@@ -22,12 +21,7 @@ type Props = {
   className?: string
 }
 
-/**
- * Barre unique : recherche live + filtres compacts.
- *
- * - Recherche en debounce (voir SearchInput) : navigation automatique après la frappe.
- * - Les selects naviguent immédiatement au changement et préservent la recherche.
- */
+/** Les options sont calculées côté serveur, la navigation est commune aux trois champs. */
 export function DocumentFilterBar({
   action,
   active,
@@ -37,66 +31,54 @@ export function DocumentFilterBar({
   showReset = true,
   className,
 }: Props) {
-  const hasActiveFilter = !!active.type || !!active.year || !!active.q?.trim()
+  const yearOptions = years && documentYearOptions(years, active.year)
 
   return (
-    <div
-      role="search"
-      aria-label="Rechercher et filtrer"
+    <NavigateOnChange
+      action={action}
+      active={active}
+      placeholder={searchPlaceholder}
+      showReset={showReset}
       className={cn('mb-6 flex flex-wrap items-center gap-2 sm:gap-3', className)}
     >
-      <SearchInput action={action} active={active} placeholder={searchPlaceholder} />
-
       {typeCounts ? (
         <div className="relative">
-          <NavigateOnChange action={action} paramName="type" active={active}>
-            <select
-              aria-label="Type de document"
-              defaultValue={active.type ?? ''}
-              className={selectClass}
-            >
-              <option value="">Tous les types {formatCount(typeCounts.all)}</option>
-              {DOCUMENT_TYPE_ORDER.map((t) => (
-                <option key={t} value={t}>
-                  {DOCUMENT_TYPE_LABELS[t]} {formatCount(typeCounts[t])}
-                </option>
-              ))}
-            </select>
-          </NavigateOnChange>
+          <select
+            name="type"
+            aria-label="Type de document"
+            defaultValue={active.type ?? ''}
+            className={selectClass}
+          >
+            <option value="">Tous les types {formatCount(typeCounts.all)}</option>
+            {DOCUMENT_TYPE_ORDER.map((t) => (
+              <option key={t} value={t}>
+                {DOCUMENT_TYPE_LABELS[t]} {formatCount(typeCounts[t])}
+              </option>
+            ))}
+          </select>
           <ChevronDown className={chevronClass} aria-hidden />
         </div>
       ) : null}
 
-      {years && years.length > 0 ? (
+      {yearOptions && yearOptions.length > 0 ? (
         <div className="relative">
-          <NavigateOnChange action={action} paramName="year" active={active}>
-            <select
-              aria-label="Année"
-              defaultValue={active.year ?? ''}
-              className={selectClass}
-            >
-              <option value="">Toutes les années</option>
-              {years.map((y) => (
-                <option key={y.year} value={y.year}>
-                  {y.year} ({y.count})
-                </option>
-              ))}
-            </select>
-          </NavigateOnChange>
+          <select
+            name="year"
+            aria-label="Année"
+            defaultValue={active.year ?? ''}
+            className={selectClass}
+          >
+            <option value="">Toutes les années</option>
+            {yearOptions.map((y) => (
+              <option key={y.year} value={y.year}>
+                {y.year} ({y.count})
+              </option>
+            ))}
+          </select>
           <ChevronDown className={chevronClass} aria-hidden />
         </div>
       ) : null}
-
-      {showReset && hasActiveFilter ? (
-        <Link
-          href={action}
-          className="inline-flex h-10 items-center gap-1.5 rounded-md px-2 text-sm text-(--color-muted-foreground) transition-colors hover:text-(--color-foreground) hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-ring)"
-        >
-          <RotateCcw className="size-3.5" aria-hidden />
-          Réinitialiser
-        </Link>
-      ) : null}
-    </div>
+    </NavigateOnChange>
   )
 }
 

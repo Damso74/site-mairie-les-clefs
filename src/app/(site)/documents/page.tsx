@@ -14,9 +14,16 @@ import {
   isDocumentType,
   type DocumentType,
 } from '@/lib/documents'
+import {
+  documentFilterParams,
+  firstValue,
+  parseDocumentSearch,
+  type DocumentSearchParams,
+  type SearchParam,
+} from '@/lib/listing-params'
 import { getPayloadInstance } from '@/lib/payload'
 
-type Props = { searchParams: Promise<{ page?: string; type?: string; year?: string; q?: string }> }
+type Props = { searchParams: Promise<DocumentSearchParams & { type?: SearchParam }> }
 
 async function countByType() {
   const payload = await getPayloadInstance()
@@ -44,15 +51,14 @@ async function countByType() {
 }
 
 export default async function DocumentsPage({ searchParams }: Props) {
-  const { page: p, type: t, year: y, q } = await searchParams
-  const pageNum = Math.max(1, parseInt(p || '1', 10) || 1)
+  const params = await searchParams
+  const { page, year, q } = parseDocumentSearch(params)
+  const t = firstValue(params.type)
   const type = isDocumentType(t) ? t : null
-  const yearNum = y ? parseInt(y, 10) : null
-  const year = Number.isFinite(yearNum) ? (yearNum as number) : null
-  const qTrim = q?.trim() || null
+  const filters = { type, year, q }
 
   const [res, counts, years] = await Promise.all([
-    findDocuments({ type, year, q: qTrim, page: pageNum, limit: year || qTrim ? 100 : 500 }),
+    findDocuments({ ...filters, page, limit: year || q ? 100 : 500 }),
     countByType(),
     findDocumentYears(type),
   ])
@@ -61,12 +67,6 @@ export default async function DocumentsPage({ searchParams }: Props) {
   const subtitle = typeLabel
     ? `Catégorie : ${typeLabel.toLowerCase()}.`
     : 'Arrêtés, délibérations, brochures et documents officiels.'
-
-  const queryParts: string[] = []
-  if (type) queryParts.push(`type=${type}`)
-  if (year) queryParts.push(`year=${year}`)
-  if (qTrim) queryParts.push(`q=${encodeURIComponent(qTrim)}`)
-  const queryString = queryParts.length ? queryParts.join('&') : undefined
 
   return (
     <>
@@ -83,7 +83,7 @@ export default async function DocumentsPage({ searchParams }: Props) {
         <FilterTransitionProvider>
           <DocumentFilterBar
             action="/documents"
-            active={{ type, year, q: qTrim }}
+            active={filters}
             typeCounts={counts}
             years={years}
             searchPlaceholder="Rechercher un document…"
@@ -92,18 +92,18 @@ export default async function DocumentsPage({ searchParams }: Props) {
             <DocumentListSection
               docs={res.docs}
               total={res.totalDocs}
-              page={pageNum}
+              page={page}
               totalPages={res.totalPages}
               hasPrev={res.hasPrevPage}
               hasNext={res.hasNextPage}
               basePath="/documents"
-              queryString={queryString}
-              groupYears={!year && !qTrim}
+              queryString={documentFilterParams(filters).toString()}
+              groupYears={!year && !q}
               emptyTitle={
-                qTrim ? 'Aucun document correspondant' : 'Aucun document dans cette catégorie'
+                q ? 'Aucun document correspondant' : 'Aucun document dans cette catégorie'
               }
               emptyDescription={
-                qTrim
+                q
                   ? 'Essayez avec d’autres mots-clés ou retirez les filtres.'
                   : 'Essayez un autre type ou retirez le filtre année.'
               }

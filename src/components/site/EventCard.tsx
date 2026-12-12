@@ -2,18 +2,19 @@ import Link from 'next/link'
 import { ArrowRight, CalendarDays, MapPin } from 'lucide-react'
 
 import { Card, CardContent } from '@/components/ui/card'
-import { formatDate } from '@/lib/dates'
+import { formatDateRange } from '@/lib/dates'
 
 type Props = {
   title: string
   slug: string
   start?: string | null
+  end?: string | null
   location?: string | null
   excerpt?: string | null
 }
 
-export function EventCard({ title, slug, start, location, excerpt }: Props) {
-  const date = formatDate(start)
+export function EventCard({ title, slug, start, end, location, excerpt }: Props) {
+  const date = formatDateRange(start, end)
   return (
     <Card className="group h-full">
       <Link href={`/agenda/${slug}`} className="block h-full">
