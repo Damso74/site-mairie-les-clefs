@@ -2,9 +2,8 @@
 
 ## Filtres et pagination hors ligne
 
-Exécuter `node --import tsx --test tests/listing-params.test.mjs` après installation
-des dépendances. Avec Node 24, `node --test tests/listing-params.test.mjs` suffit,
-sans serveur ni base.
+Après installation des dépendances, exécuter `npm test`. La CI lance les mêmes
+tests sans serveur ni base de données.
 
 Lors de la recette sur le site, vérifier aussi ces liens.
 
