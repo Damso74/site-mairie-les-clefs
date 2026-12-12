@@ -1,16 +1,29 @@
 # Recette finale — mode d'emploi
 
-## Filtres et pagination hors ligne
+## Filtres, pagination et agenda hors ligne
 
-Exécuter `node --import tsx --test tests/listing-params.test.mjs` après installation
-des dépendances. Avec Node 24, `node --test tests/listing-params.test.mjs` suffit,
-sans serveur ni base.
+Avec Node 24, lancer les tests sans serveur ni base.
 
-Lors de la recette sur le site, vérifier aussi ces liens.
+```bash
+node --test tests/listing-params.test.mjs tests/dates.test.mjs tests/events.test.mjs
+```
+
+Avec Node 22 et les dépendances installées, ajouter `--import tsx` avant `--test`.
+Les tests de l’agenda vérifient les filtres construits en mémoire. La recette sur le
+site doit aussi confirmer les résultats de Payload.
+
+### Documents
 
 - `/documents?q=budget&q=voirie&year=2026abc` garde « budget » et ignore l’année invalide.
 - `/mairie/arretes?q=voirie&page=99999` revient en première page en conservant « voirie » si cette page n’existe plus.
 - Une recherche sans résultat affiche le message prévu, sans redirection en boucle.
+- Sur `/documents?type=brochure&year=2099&q=budget`, si 2099 est absente, le sélecteur indique « 2099 (0) ». Choisir « Toutes les années » conserve le type et la recherche.
+- Changer d’année immédiatement après la frappe conserve la saisie et le focus clavier. Vérifier le retour arrière, la réinitialisation et la disparition de l’indicateur de recherche.
+
+### Agenda et dates
+
+- À 11 h, un événement publié de 10 h à 18 h figure dans « En cours et à venir » et reste éligible aux trois cartes de l’accueil. À 18 h, il rejoint les événements récents. Sans fin renseignée, un rendez-vous est ponctuel.
+- Vérifier que les deux dates d’un événement sur plusieurs jours apparaissent sur la carte. Les fiches, les cartes et l’accueil affichent les dates en heure de Paris, y compris au changement d’année.
 
 ## Fichiers disponibles
 

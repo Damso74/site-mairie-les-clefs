@@ -19,13 +19,25 @@ export type DocumentSearchParams = {
   q?: SearchParam
 }
 
+function parseYear(year?: string) {
+  return year && /^[1-9]\d{3}$/.test(year) ? Number(year) : null
+}
+
 export function parseDocumentSearch(params: DocumentSearchParams) {
-  const year = firstValue(params.year)
   return {
     page: parsePage(params.page),
-    year: year && /^[1-9]\d{3}$/.test(year) ? Number(year) : null,
+    year: parseYear(firstValue(params.year)),
     q: firstValue(params.q)?.trim() || null,
   }
+}
+
+/** Une année sans résultat reste visible et peut être retirée sans perdre les autres filtres. */
+export function documentYearOptions(
+  years: Array<{ year: number; count: number }>,
+  activeYear?: number | null,
+) {
+  if (!activeYear || years.some(({ year }) => year === activeYear)) return years
+  return [...years, { year: activeYear, count: 0 }].sort((a, b) => b.year - a.year)
 }
 
 /** Une modification des filtres repart toujours en première page. */
@@ -40,6 +52,17 @@ export function documentFilterParams(filters: {
   const q = filters.q?.trim()
   if (q) params.set('q', q)
   return params
+}
+
+/** Les sélecteurs affichés et le texte en cours de frappe forment une seule requête. */
+export function documentFormParams(fields: FormData, q: string) {
+  const type = fields.get('type')
+  const year = fields.get('year')
+  return documentFilterParams({
+    type: typeof type === 'string' ? type : null,
+    year: typeof year === 'string' ? parseYear(year) : null,
+    q,
+  })
 }
 
 /** Un ancien lien peut viser une page disparue. La page 1 affiche aussi l'état vide. */
