@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - name: Installer les dépendances (sans scripts)
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Tester les filtres et la pagination
+        run: npm test
       # importMap.js est généré (ignoré par git) : on le génère avant tsc,
       # sans base ni secret (configuration chargée hors production).
       - name: Générer l'importMap Payload

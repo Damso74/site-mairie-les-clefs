@@ -2,13 +2,13 @@
 
 ## Filtres, pagination et agenda hors ligne
 
-Avec Node 24, lancer les tests sans serveur ni base.
+Après installation des dépendances, exécuter `npm test`. La CI lance les mêmes
+tests sans serveur ni base de données. Avec Node 24, on peut aussi les lancer sans `tsx` :
 
 ```bash
 node --test tests/listing-params.test.mjs tests/dates.test.mjs tests/events.test.mjs
 ```
 
-Avec Node 22 et les dépendances installées, ajouter `--import tsx` avant `--test`.
 Les tests de l’agenda vérifient les filtres construits en mémoire. La recette sur le
 site doit aussi confirmer les résultats de Payload.
 

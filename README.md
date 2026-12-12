@@ -61,6 +61,7 @@ Projet **monorepo simple** (un seul paquet) : front public Next.js (App Router) 
 | `npm run generate:types` | Régénère `src/payload-types.ts` |
 | `npm run generate:importmap` | Régénère `src/app/(payload)/admin/importMap.js` |
 | `npm run lint` | Vérification TypeScript (`tsc --noEmit`) |
+| `npm test` | Tests des filtres, de la pagination, des dates et de l’agenda, sans serveur ni base de données |
 
 ## Phase 1 (données legacy)
 
