@@ -46,7 +46,7 @@ export function SearchInput({ value, placeholder, isTyping, isPending, onChange,
         autoComplete="off"
         aria-busy={isBusy}
         className={[
-          'h-11 sm:h-10 w-full rounded-md border bg-(--color-card) pl-9 pr-16 text-base sm:text-sm text-(--color-foreground) shadow-xs placeholder:text-(--color-muted-foreground) transition-colors',
+          'h-11 sm:h-10 w-full [&::-webkit-search-cancel-button]:appearance-none rounded-md border bg-(--color-card) pl-9 pr-16 text-base sm:text-sm text-(--color-foreground) shadow-xs placeholder:text-(--color-muted-foreground) transition-colors',
           'hover:border-neutral-300',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-ring)',
           isBusy
@@ -75,7 +75,7 @@ export function SearchInput({ value, placeholder, isTyping, isPending, onChange,
               inputRef.current?.focus()
             }}
             aria-label="Effacer la recherche"
-            className="pointer-events-auto inline-flex size-10 sm:size-8 items-center justify-center rounded text-(--color-muted-foreground) transition-colors hover:bg-(--color-muted) hover:text-(--color-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-ring)"
+            className="pointer-events-auto inline-flex size-11 sm:size-8 items-center justify-center rounded text-(--color-muted-foreground) transition-colors hover:bg-(--color-muted) hover:text-(--color-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-ring)"
           >
             <X className="size-3.5" aria-hidden />
           </button>

@@ -38,3 +38,15 @@ jobs:
       - name: Failles connues des dépendances de production (informatif)
         continue-on-error: true
         run: npm audit --omit=dev --audit-level=high
+      - name: Tester la recherche mobile hors ligne
+        run: |
+          npm install --prefix "$RUNNER_TEMP/search" --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.58.2 esbuild@0.25.12
+          NODE_PATH="$RUNNER_TEMP/search/node_modules" node tests/search-mobile.cjs
+      - name: Conserver les captures du champ de recherche
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: search-mobile
+          path: test-results/search-*.png
+          retention-days: 3
+          if-no-files-found: warn
