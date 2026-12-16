@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Loader2, Search, X } from 'lucide-react'
 
 type Props = {
@@ -10,6 +11,7 @@ type Props = {
 }
 
 export function SearchInput({ value, placeholder, isTyping, isPending, onChange, onClear }: Props) {
+  const inputRef = useRef<HTMLInputElement>(null)
   const isBusy = isTyping || isPending
 
   return (
@@ -28,12 +30,14 @@ export function SearchInput({ value, placeholder, isTyping, isPending, onChange,
       </label>
       <input
         id="doc-filter-q"
+        ref={inputRef}
         name="q"
+        enterKeyHint="search"
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === 'Escape' && value) {
+          if (e.key === 'Escape' && value && !e.nativeEvent.isComposing) {
             e.preventDefault()
             onClear()
           }
@@ -42,7 +46,7 @@ export function SearchInput({ value, placeholder, isTyping, isPending, onChange,
         autoComplete="off"
         aria-busy={isBusy}
         className={[
-          'h-10 w-full rounded-md border bg-(--color-card) pl-9 pr-9 text-sm text-(--color-foreground) shadow-xs placeholder:text-(--color-muted-foreground) transition-colors',
+          'h-11 sm:h-10 w-full rounded-md border bg-(--color-card) pl-9 pr-16 text-base sm:text-sm text-(--color-foreground) shadow-xs placeholder:text-(--color-muted-foreground) transition-colors',
           'hover:border-neutral-300',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-ring)',
           isBusy
@@ -50,7 +54,7 @@ export function SearchInput({ value, placeholder, isTyping, isPending, onChange,
             : 'border-(--color-border) focus-visible:border-primary-400',
         ].join(' ')}
       />
-      <div className="pointer-events-none absolute right-2 flex items-center gap-1">
+      <div className="pointer-events-none absolute right-1 flex items-center gap-1">
         {isTyping && !isPending ? (
           <span
             aria-hidden
@@ -66,9 +70,12 @@ export function SearchInput({ value, placeholder, isTyping, isPending, onChange,
         {value ? (
           <button
             type="button"
-            onClick={onClear}
+            onClick={() => {
+              onClear()
+              inputRef.current?.focus()
+            }}
             aria-label="Effacer la recherche"
-            className="pointer-events-auto inline-flex size-6 items-center justify-center rounded text-(--color-muted-foreground) transition-colors hover:bg-(--color-muted) hover:text-(--color-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-ring)"
+            className="pointer-events-auto inline-flex size-10 sm:size-8 items-center justify-center rounded text-(--color-muted-foreground) transition-colors hover:bg-(--color-muted) hover:text-(--color-foreground) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-ring)"
           >
             <X className="size-3.5" aria-hidden />
           </button>
